@@ -17,14 +17,17 @@ if (!authenticated || !USER_NAME) {
 }
 
 const USER_ID = USER_NAME.toLowerCase();
-
 const ALLOWED_ROLES = [
     "developer",
     "administrator",
     "user",
     "director",
     "deputy",
-    "specialist"
+    "specialist",
+    "розробник",
+    "начальник відділу",
+    "молодший спеціаліст",
+    "старший спеціаліст"
 ];
 
 if (!ALLOWED_ROLES.includes(USER_ROLE)) {
