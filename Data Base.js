@@ -24,11 +24,7 @@ const ALLOWED_ROLES = [
     "user",
     "director",
     "deputy",
-    "specialist",
-    "розробник",
-    "начальник відділу",
-    "молодший спеціаліст",
-    "старший спеціаліст"
+    "specialist"
 ];
 
 if (!ALLOWED_ROLES.includes(USER_ROLE)) {
@@ -171,7 +167,7 @@ async function hashPassword(password, salt) {
     }
     const encoder = new TextEncoder();
 
-    const keyMaterial = await crypto.subtle.importKey(
+    const keyMaterial = await crypto. subtle.importKey(
         "raw",
         encoder.encode(password),
         "PBKDF2",
@@ -179,7 +175,7 @@ async function hashPassword(password, salt) {
         ["deriveBits"]
     );
 
-    const hash = await crypto.subtle.deriveBits(
+    const hash = await crypto. subtle.deriveBits(
         {
             name: "PBKDF2",
 
@@ -375,7 +371,7 @@ function openPasswordModal(id) {
 
     document.getElementById("selectedDatabaseName")
         .textContent =
-            "База даних: " + schedule.name +
+            "Сховище: " + schedule.name +
             ". Введіть пароль для редагування.";
 
     document.getElementById("accessPassword").value = "";
@@ -455,7 +451,7 @@ document.getElementById("databasePasswordForm")
 
         if (!schedule) {
 
-            error.textContent = "Базу даних не знайдено.";
+            error.textContent = "Сховище не знайдено.";
 
             return;
         }
@@ -511,7 +507,7 @@ document.getElementById("databasePasswordForm")
 
             error.textContent =
                 "Не вдалося перевірити пароль: " +
-                err.message;
+                err. message;
 
         } finally {
 
@@ -583,7 +579,7 @@ document.getElementById("createForm")
             if (duplicate) {
 
                 error.textContent =
-                    "Сховище із такою назвою вже існує.";
+                    "Сховище з такою назвою вже існує.";
 
                 return;
             }
@@ -689,7 +685,7 @@ document.getElementById("createForm")
             render();
 
             alert(
-                "Сховище створен!\n\n" +
+                "Сховище створено!\n\n" +
                 "Назва: " + name + "\n\n" +
                 "Введіть пароль."
             );
