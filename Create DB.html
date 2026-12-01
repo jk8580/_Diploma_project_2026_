@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Створення сховища — LogisticDB</title>
+<link rel="stylesheet" href="Create DB.css">
+<script>
+(() => {
+    if (
+        sessionStorage.getItem("logisticDB_authenticated") !== "true"
+    ) {
+        location.replace("Login.html");
+    }
+})();
+</script>
+</head>
+<body>
+<header>
+    <div class="brand">DB</div>
+    <span>Керування логістичними сховищами</span>
+    <button class="logout" id="logoutBtn">
+        Вийти
+    </button>
+</header>
+<main>
+      <h1>Створення логістичного маршруту</h1>
+    <form id="routeForm">
+        <h2>Початковий пункт</h2>
+        <label for="startName">
+            Назва початкового пункту *
+        </label>
+        <input
+            type="text"
+            id="startName"
+            placeholder="Наприклад, Склад №1"
+            required
+        >
+        <label for="startAddress">
+            Адреса початкового пункту *
+        </label>
+
+        <input
+            type="text"
+            id="startAddress"
+            placeholder="Введіть повну адресу складу або пункту відправлення"
+            required
+        >
+
+        <h2>Пункти доставки</h2>
+
+        <label for="deliveryPoints">
+            Назва пункту; адреса; вантаж у кг *
+        </label>
+
+        <textarea
+            id="deliveryPoints"
+            rows="7"
+            required
+            placeholder="Пункт 1; м. Херсон, вул. Прикладна, 10; 150&#10;Пункт 2; м. Херсон, вул. Центральна, 20; 200&#10;Пункт 3; м. Херсон, вул. Шевченка, 5; 100"
+        ></textarea>
+
+        <div class="notice">
+            <strong>Формат введення даних</strong>
+            <p>
+                Кожен пункт доставки вводиться з нового рядка.
+                Дані розділяються крапкою з комою:
+            </p>
+            <p>
+                <b>Назва пункту; адреса; вага вантажу</b>
+            </p>
+            <p>
+                Для визначення розташування використовуються
+                виключно адреси. Введення широти та довготи
+                не передбачено.
+            </p>
+        </div>
+
+        <h2>Параметри оптимізації</h2>
+
+        <div class="parameters">
+
+            <div>
+                <label for="iterations">Кількість ітерацій</label>
+                <input
+                    type="number"
+                    id="iterations"
+                    value="80"
+                    min="10"
+                    max="500"
+                >
+            </div>
+
+            <div>
+                <label for="ants">Кількість мурах</label>
+                <input
+                    type="number"
+                    id="ants"
+                    value="30"
+                    min="5"
+                    max="100"
+                >
+            </div>
+
+        </div>
+
+        <div class="error" id="error" role="alert"></div>
+
+        <div class="actions">
+
+            <button type="submit" id="optimizeBtn">
+                Оптимізувати маршрут
+            </button>
+
+            <button type="button" class="secondary" id="backBtn">
+                Назад
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<section class="container results" id="results" hidden>
+
+    <h2>Результат оптимізації</h2>
+
+    <div id="resultInfo"></div>
+
+    <h3>Оптимальна послідовність доставки</h3>
+
+    <div id="routeResult"></div>
+
+    <div class="actions">
+        <button type="button" id="saveBtn">
+            Зберегти маршрут
+        </button>
+    </div>
+
+    <div class="success" id="saveMessage"></div>
+
+</section>
+
+</main>
+
+<script src="Create DB.js"></script>
+
+</body>
+</html>
