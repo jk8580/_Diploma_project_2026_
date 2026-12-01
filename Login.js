@@ -123,7 +123,7 @@
                 throw new Error("Не вдалося створити сеанс.");
             }
 
-            window.location.replace("Data Base.html");
+            window.location.replace("index.html");
 
         } catch (error) {
 
