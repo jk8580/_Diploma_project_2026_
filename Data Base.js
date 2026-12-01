@@ -10,14 +10,11 @@ const USER_NAME = String(
 const USER_ROLE = String(
     sessionStorage.getItem(ROLE_KEY) || "user"
 ).trim().toLowerCase();
-
 if (!authenticated || !USER_NAME) {
     window.location.replace("Login.html");
     throw new Error("Користувач не авторизований.");
 }
-
 const USER_ID = USER_NAME.toLowerCase();
-
 const ALLOWED_ROLES = [
     "developer",
     "administrator",
@@ -26,38 +23,27 @@ const ALLOWED_ROLES = [
     "deputy",
     "specialist"
 ];
-
 if (!ALLOWED_ROLES.includes(USER_ROLE)) {
     window.location.replace("Login.html");
     throw new Error("Недопустима роль користувача.");
 }
-
 const STORAGE_KEY = "DB_" + USER_ID;
 const grid = document.getElementById("bucketGrid");
-
 const createModal = document.getElementById("createModal");
-
 const passwordModal = document.getElementById(
     "databasePasswordModal"
 );
-
 let selectedDatabaseId = null;
 function getSchedules() {
-
     try {
-
         const storedData = localStorage.getItem(STORAGE_KEY);
-
         if (storedData === null) {
             return [];
         }
-
         const data = JSON.parse(storedData);
-
         if (!Array.isArray(data)) {
             throw new Error("Некоректний формат сховища.");
         }
-
         return data
             .filter(item =>
                 item &&
@@ -69,16 +55,14 @@ function getSchedules() {
                 ownerId: item.ownerId || USER_ID,
                 ownerRole: item.ownerRole || USER_ROLE
             }));
-
     } catch (error) {
-
         console.error(
-            "Помилка читання баз даних:",
+            "Помилка читання сховища:",
             error
         );
 
         throw new Error(
-            "Не вдалося прочитати збережені бази даних."
+            "Не вдалося прочитати збережені сховища."
         );
     }
 }
@@ -88,7 +72,7 @@ function saveSchedules(schedules) {
     try {
 
         if (!Array.isArray(schedules)) {
-            throw new Error("Некоректний список баз даних.");
+            throw new Error("Некоректний список сховищ.");
         }
 
         const safeSchedules = schedules.map(schedule => ({
@@ -125,8 +109,7 @@ function saveSchedules(schedules) {
         );
 
         alert(
-            "Не вдалося зберегти бази даних. " +
-            "Перевірте доступне місце у сховищі браузера."
+            "Не вдалося зберегти сховище. " +
         );
 
         return false;
@@ -156,9 +139,7 @@ function generateSalt() {
         String.fromCharCode(...salt)
     );
 }
-
 async function hashPassword(password, salt) {
-
     if (!crypto.subtle) {
         throw new Error(
             "Web Crypto API недоступний. " +
@@ -166,7 +147,6 @@ async function hashPassword(password, salt) {
         );
     }
     const encoder = new TextEncoder();
-
     const keyMaterial = await crypto. subtle.importKey(
         "raw",
         encoder.encode(password),
@@ -174,25 +154,16 @@ async function hashPassword(password, salt) {
         false,
         ["deriveBits"]
     );
-
     const hash = await crypto. subtle.deriveBits(
         {
             name: "PBKDF2",
-
             salt: Uint8Array.from(
                 atob(salt),
                 char => char.charCodeAt(0)
             ),
-
             iterations: 310000,
-
-            hash: "SHA-256"
         },
-
-        keyMaterial,
-
-        256
-    );
+          );
 
     return btoa(
         String.fromCharCode(
