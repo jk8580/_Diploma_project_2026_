@@ -7,28 +7,21 @@
     <link rel="stylesheet" href="Redact.css">
 </head>
 <body>
-
 <div class="app">
-
     <header class="topbar">
         <div class="topbar-left">
             <span class="app-name">DB</span>
         </div>
-
         <div class="topbar-right" id="accountNavigation">
             <button type="button" id="homeBtn">Назад</button>
             <button type="button" id="logoutBtn">Вийти</button>
         </div>
     </header>
-
     <main class="storage-workspace">
-
         <div class="storage-header">
             <h1>Редактор сховища</h1>
         </div>
-
         <div class="storage-actions">
-
             <button
                 class="storage-action"
                 id="uploadFileBtn"
@@ -42,7 +35,6 @@
                     Додати документи та файли
                 </span>
             </button>
-
             <button
                 class="storage-action"
                 id="createDatabaseBtn"
@@ -57,33 +49,27 @@
                 </span>
             </button>
         </div>
-
         <input
             type="file"
             id="fileInput"
             multiple
             hidden
         >
-
         <div
             class="storage-message"
             id="storageMessage"
             role="status"
             aria-live="polite"
         ></div>
-
     </main>
 </div>
 <div class="modal-overlay" id="createModal">
-
     <div class="modal">
-
         <div class="modal-header">
             <div>
                 <h2>Створити базу даних</h2>
                 <p>Введіть назву нової бази даних</p>
             </div>
-
             <button
                 class="close-button"
                 id="closeCreateModalBtn"
@@ -91,34 +77,25 @@
                 aria-label="Закрити"
             >×</button>
         </div>
-
         <form id="createDatabaseForm">
-
             <div class="modal-body">
-
                 <label for="databaseName">
                     Назва бази даних
                 </label>
-
-                <input
-                    type="text"
+                <input                    type="text"
                     id="databaseName"
                     maxlength="100"
                     placeholder="..."
                     required
                     autocomplete="off"
                 >
-
                 <div
                     class="error-message"
                     id="createError"
                     hidden
                 ></div>
-
             </div>
-
             <div class="modal-footer">
-
                 <button
                     class="secondary-button"
                     id="cancelCreateBtn"
@@ -126,7 +103,6 @@
                 >
                     Скасувати
                 </button>
-
                 <button
                     class="primary-button"
                     id="confirmCreateBtn"
@@ -134,9 +110,7 @@
                 >
                     Створити
                 </button>
-
             </div>
-
         </form>
     </div>
 </div>
@@ -144,46 +118,32 @@
     id="databaseModal"
     aria-hidden="true">
     <div class="database-editor">
-
         <header class="database-editor-header">
-
             <div class="database-editor-title">
-
                 <div>
                     <div class="database-editor-caption">
-                        DB / DATABASE
+                        DB
                     </div>
-
                     <h2 id="editorDatabaseName">
                         Нова база даних
                     </h2>
                 </div>
-
             </div>
-
             <div class="database-editor-actions">
-
                 <span class="save-status" id="databaseSaveStatus">
                     Усі зміни збережено
                 </span>
-
                 <button
                     class="close-button"
                     id="closeDatabaseBtn"
                     type="button"
                     aria-label="Закрити базу"
                 >×</button>
-
             </div>
-
         </header>
-
         <div class="access-ribbon">
-
             <div class="ribbon-group">
-
                 <span class="ribbon-label">ТАБЛИЦЯ</span>
-
                 <button
                     class="ribbon-button"
                     id="addRecordBtn"
@@ -192,7 +152,6 @@
                     <span>＋</span>
                     Новий запис
                 </button>
-
                 <button
                     class="ribbon-button"
                     id="deleteRecordBtn"
@@ -201,15 +160,10 @@
                     <span>−</span>
                     Видалити запис
                 </button>
-
             </div>
-
             <div class="ribbon-divider"></div>
-
             <div class="ribbon-group">
-
                 <span class="ribbon-label">ПОЛЯ</span>
-
                 <button
                     class="ribbon-button"
                     id="addColumnBtn"
@@ -218,7 +172,6 @@
                     <span>▤</span>
                     Додати поле
                 </button>
-
                 <button
                     class="ribbon-button"
                     id="deleteColumnBtn"
@@ -227,9 +180,7 @@
                     <span>×</span>
                     Видалити поле
                 </button>
-
             </div>
-
             <button
                 class="ribbon-button"
                 id="deleteTableBtn"
@@ -237,13 +188,9 @@
             >
                 Видалити таблицю
             </button>
-
             <div class="ribbon-divider"></div>
-
             <div class="ribbon-group">
-
                 <span class="ribbon-label">КЕРУВАННЯ</span>
-
                 <button
                     class="ribbon-button"
                     id="createTableBtn"
@@ -252,7 +199,6 @@
                     <span>▦</span>
                     Створити таблицю
                 </button>
-
                 <button
                     class="ribbon-button"
                     id="refreshDatabaseBtn"
@@ -261,65 +207,45 @@
                     <span>↻</span>
                     Оновити
                 </button>
-
             </div>
-
         </div>
-
         <div class="access-toolbar">
-
             <div class="access-search">
-
                 <span class="search-icon">⌕</span>
-
                 <input
                     type="search"
                     id="dbSearch"
                     placeholder="Пошук у поточній таблиці..."
                 >
-
             </div>
-
             <div class="access-record-info">
                 Записів:
                 <strong id="recordCount">0</strong>
             </div>
-
         </div>
         <div class="access-content">
-
             <aside class="access-navigation">
-
                 <div class="navigation-heading">
                     УСІ ТАБЛИЦІ
                 </div>
-
                 <div
                     class="database-table-tabs"
                     id="databaseTableTabs"
                 ></div>
-
             </aside>
-
             <main class="access-datasheet">
-
                 <div class="datasheet-header">
-
                     <div class="datasheet-title">
                         <span>▤</span>
                         <strong id="currentTableName">
                             Отримувачі
                         </strong>
                     </div>
-
                     <span id="tableDescription">
                         Режим таблиці
                     </span>
-
                 </div>
-
                 <div class="table-container">
-
                     <table
                         class="database-table"
                         id="databaseTable"
@@ -327,7 +253,6 @@
                         <thead id="databaseTableHead"></thead>
                         <tbody id="databaseTableBody"></tbody>
                     </table>
-
                     <div
                         class="empty-state"
                         id="emptyTableState"
@@ -339,52 +264,36 @@
                             Натисніть «Новий запис», щоб додати інформацію.
                         </p>
                     </div>
-
                 </div>
-
                 <div class="datasheet-footer">
-
                     <span id="selectedRecordInfo">
                         Запис не вибрано
                     </span>
-
                     <span id="tableSaveInfo">
                         Автоматичне збереження
                     </span>
-
                 </div>
-
             </main>
-
         </div>
 <div class="modal-overlay" id="createTableModal">
-
     <div class="modal">
-
         <div class="modal-header">
-
             <div>
                 <h2>Створення таблиці</h2>
                 <p>Вкажіть назву та поля нової таблиці</p>
             </div>
-
             <button
                 class="close-button"
                 id="closeTableModalBtn"
                 type="button"
                 aria-label="Закрити"
             >×</button>
-
         </div>
-
         <form id="createTableForm">
-
             <div class="modal-body">
-
                 <label for="newTableName">
                     Назва таблиці
                 </label>
-
                 <input
                     type="text"
                     id="newTableName"
@@ -392,35 +301,28 @@
                     placeholder="Наприклад: Склад допомоги"
                     required
                 >
-
                 <label for="newTableFields">
                     Назви полів
                 </label>
-
                 <textarea
                     id="newTableFields"
                     rows="5"
                     placeholder="Назва
-Адреса
-Кількість
-Дата"
+                    Адреса
+                    Кількість
+                    Дата"
                     required
                 ></textarea>
-
                 <p class="field-hint">
                     Введіть назву кожного поля з нового рядка.
                 </p>
-
                 <div
                     class="error-message"
                     id="tableError"
                     hidden
                 ></div>
-
             </div>
-
             <div class="modal-footer">
-
                 <button
                     class="secondary-button"
                     id="cancelTableBtn"
@@ -428,47 +330,34 @@
                 >
                     Скасувати
                 </button>
-
                 <button
                     class="primary-button"
                     type="submit"
                 >
                     Створити таблицю
                 </button>
-
             </div>
-
         </form>
-
     </div>
 </div>
 <div class="modal-overlay" id="addColumnModal">
-
     <div class="modal">
-
         <div class="modal-header">
-
             <div>
                 <h2>Додати поле</h2>
                 <p>Нове поле до поточної таблиці</p>
             </div>
-
             <button
                 class="close-button"
                 id="closeColumnModalBtn"
                 type="button"
             >×</button>
-
         </div>
-
         <form id="addColumnForm">
-
             <div class="modal-body">
-
                 <label for="newColumnName">
                     Назва поля
                 </label>
-
                 <input
                     type="text"
                     id="newColumnName"
@@ -476,28 +365,22 @@
                     placeholder="Введіть назву поля"
                     required
                 >
-
                 <label for="newColumnType">
                     Тип даних
                 </label>
-
                 <select id="newColumnType">
                     <option value="text">Короткий текст</option>
                     <option value="number">Числовий</option>
                     <option value="date">Дата</option>
                     <option value="boolean">Так / Ні</option>
                 </select>
-
                 <div
                     class="error-message"
                     id="columnError"
                     hidden
                 ></div>
-
             </div>
-
             <div class="modal-footer">
-
                 <button
                     class="secondary-button"
                     id="cancelColumnBtn"
@@ -505,22 +388,16 @@
                 >
                     Скасувати
                 </button>
-
                 <button
                     class="primary-button"
                     type="submit"
                 >
                     Додати поле
                 </button>
-
             </div>
-
         </form>
-
     </div>
 </div>
-
 <script src="Redact.js"></script>
-
 </body>
 </html>
